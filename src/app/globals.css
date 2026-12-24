@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Urdu needs its own font and taller lines: "ur:leading-[2.15]" applies only inside lang="ur". */
+@custom-variant ur (&:where([lang="ur"], [lang="ur"] *));
+
+@theme inline {
+  --font-sans: var(--font-urbanist), system-ui, sans-serif;
+  --font-urdu: var(--font-nastaliq), serif;
+}
+
+@theme {
+  --color-canvas: #eeeeea;
+  --color-card: #fafaf9;
+  --color-soft: #f3f3f0;
+  --color-line: #dfdfd8;
+  --color-ink: #2a2a0f;
+  --color-mute: #66664f;
+  --color-night: #131412;
+  --color-lime: #d6f163;
+  --color-lime-soft: #eff7cc;
+  --color-orange: #f2884b;
+  --shadow-card: 0 1px 2px rgb(25 26 20 / 0.05), 0 18px 36px -26px rgb(25 26 20 / 0.34);
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-lime); }
+
+/* Incident details: a side panel on desktop, a bottom sheet on phones */
+.sheet { transition: transform .35s cubic-bezier(.22, 1, .36, 1), overlay .35s allow-discrete, display .35s allow-discrete; transform: translateY(105%); }
+.sheet[open] { transform: none; }
+.sheet::backdrop { background: rgb(19 20 18 / .45); }
+@starting-style { .sheet[open] { transform: translateY(105%); } }
+@media (width >= 48rem) {
+  .sheet { transform: translateX(110%); }
+  @starting-style { .sheet[open] { transform: translateX(110%); } }
+}
+
+/* Map pins */
+.cp-pin { display: block; width: 22px; height: 22px; border-radius: 99px; border: 3px solid var(--color-night); background: var(--pin); }
+.cp-pin-high::after { content: ""; position: absolute; inset: 0; border-radius: 99px; background: var(--pin); z-index: -1; animation: cp-ring 1.8s ease-out infinite; }
+@keyframes cp-ring { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
+.leaflet-container { font: inherit; background: #e4e4de; }
+
+/* First screen of the SOS app, gone in under two seconds (SRS FR-8) */
+.splash { animation: cp-splash 1.6s ease-in forwards; }
+@keyframes cp-splash { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+.sos-wave { animation: cp-wave 2.6s ease-out infinite; }
+@keyframes cp-wave { from { transform: scale(.86); opacity: .55; } to { transform: scale(1.22); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .splash { display: none; }
+  *, ::before, ::after, ::backdrop { animation: none !important; transition: none !important; }
+}

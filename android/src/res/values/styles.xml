@@ -1,0 +1,12 @@
+<resources>
+    <color name="lime">#D6F163</color>
+    <color name="canvas">#EEEEEA</color>
+    <color name="night">#131412</color>
+    <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash_window</item>
+        <item name="android:statusBarColor">@color/canvas</item>
+        <item name="android:navigationBarColor">@color/canvas</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">@color/night</item>
+    </style>
+</resources>

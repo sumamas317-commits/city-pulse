@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // SRS 6.1 and NFR-6: anyone can read incidents, only the server writes.
+    match /incidents/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    // Reports hold photos and transcripts, so browsers cannot reach them at all.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
